@@ -49,10 +49,12 @@
  }
  $('newsJump').addEventListener('click',async event=>{
   event.preventDefault();
+  $('storyNews').open=true;
   $('storyNewsHeading').focus({preventScroll:true});
   $('storyNews').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   await loadCustomerNews();markRead();
  });
+ $('storyNews').addEventListener('toggle',()=>{if($('storyNews').open)markRead();});
  function customerSessionChanged(){
   const session=bridge.getCustomer(),next=session?session.email.toLowerCase()+':'+session.epoch:'';
   if(next===customerKey)return;

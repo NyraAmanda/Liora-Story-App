@@ -25,6 +25,8 @@
  function showPage(page){
   const avatars=page==='avatars';
   $('avatarManager').hidden=!avatars;$('storyWorkspace').hidden=avatars;$('storyAvatarPicker').hidden=avatars;
+  if($('floatingAvatar'))$('floatingAvatar').hidden=avatars||!selected;
+  if($('storyStepNavigation'))$('storyStepNavigation').hidden=avatars;
   $('showStory').setAttribute('aria-current',avatars?'false':'page');$('showAvatars').setAttribute('aria-current',avatars?'page':'false');
  }
  function navigate(page){
@@ -81,11 +83,12 @@
   picker.value=selected?.id||'';
   const bubbles=$('avatarBubbles');bubbles.replaceChildren();
   for(const profile of profiles)bubbles.append(createBubble(profile,selected?.id===profile.id,()=>{if(!busy)selectProfile(profile);}));
-  if(!profiles.length)bubbles.textContent='Lege deinen ersten Avatar unter „Meine Avatare & Basisstile“ an.';
+  if(!profiles.length)bubbles.textContent='';
   $('clearAvatarSelection').setAttribute('aria-pressed',String(!selected));
   const image=$('selectedAvatarPreview');image.hidden=!selected?.preview;
   if(selected?.preview)image.src=selected.preview;else image.removeAttribute('src');
-  status('selectedAvatarInfo',selected?'Ausgewählt: '+selected.name+'. Die feste Grundlage kommt aus deinem Profil. Änderungen daran bitte beim Avatar speichern.':'Ohne ausgewähltes Avatarprofil kannst du deine Angaben unter „Mein Stil“ selbst ausfüllen.');
+  status('selectedAvatarInfo',selected?.name||'');
+  if($('floatingAvatar')){$('floatingAvatar').hidden=!selected||location.hash==='#avatars';$('floatingAvatar').setAttribute('aria-label',selected?'Aktiver Avatar: '+selected.name+' – Avatar wechseln':'Avatar auswählen');}
   bridge.setProfileMode?.(selected);
  }
  async function loadProfiles(){
@@ -107,12 +110,12 @@
  }
  function selectProfile(profile){
   if(!selected)manualSettings=bridge.captureManualSettings?.()||null;
-  selected=profile;bridge.apply(profile);renderPicker();status('avatarPickerStatus','Profil übernommen. Avatarbild bitte zusätzlich im Chat hochladen.');
+  selected=profile;bridge.apply(profile);renderPicker();status('avatarPickerStatus','');
  }
  function clearSelection(){
   selected=null;bridge.restoreManualSettings?.(manualSettings);manualSettings=null;bridge.invalidate();renderPicker();
  }
- $('clearAvatarSelection').addEventListener('click',()=>{if(!busy){clearSelection();status('avatarPickerStatus','Eigene Angaben aktiv. Deinen Basisstil kannst du unter „Mein Stil“ selbst ausfüllen.');}});
+ $('clearAvatarSelection').addEventListener('click',()=>{if(!busy){clearSelection();status('avatarPickerStatus','');}});
  $('editSelectedAvatarStyle').addEventListener('click',()=>{
   if(busy||!selected||!discard())return;
   resetEditor(profiles.find(profile=>profile.id===selected.id)||selected);navigate('avatars');
