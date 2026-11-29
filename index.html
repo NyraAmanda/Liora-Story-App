@@ -113,7 +113,7 @@ input[type=password],input[type=search],input[type=email]{width:100%;border:1px 
 <h2 id="affiliate-title">Partnerprogramm beitreten und 50 % Provision bei Weiterempfehlung erhalten 💜</h2>
 <p>Du bist begeistert von der LIORA StoryApp? Erzähl davon weiter. Für jeden Kauf über deinen persönlichen Affiliate-Link erhältst du <strong>50 % Provision</strong>.</p>
 <p><strong>Den Link zum Partnerprogramm findest du nach der Anmeldung in der StoryApp.</strong></p>
-</aside><p class="small"><button type="button" class="btn ghost" id="openAdminLogin">Admin-Zugang</button></p><p class="small">Hilfe: <a href="mailto:elynagoes@outlook.com?subject=Story-App">Kontakt aufnehmen</a></p><nav class="login-links"><a href="https://nyradatenschutz.netlify.app" target="_blank" rel="noopener noreferrer">Datenschutz</a><a href="https://nyraimpressum.netlify.app" target="_blank" rel="noopener noreferrer">Impressum</a></nav><noscript>Bitte aktiviere JavaScript für die Anmeldung.</noscript></div></section><section id="adminScreen" class="login-shell" hidden><div class="login-card"><div class="eyebrow">LIORA Verwaltung</div><h1>Adminbereich</h1><div id="adminLoginArea"><form id="adminLoginForm"><label class="field" for="adminPassword">Admin-Passwort</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="btn primary" id="adminLoginSubmit" type="submit">Als Admin anmelden</button></form><button class="btn ghost" id="adminBack" type="button">Zur Kundenanmeldung</button></div><div id="adminDashboard" hidden><p class="small">Mitglieder verwalten und Kundenpasswort ändern. Änderungen werden direkt in Supabase gespeichert.</p><p id="memberCount" class="small"></p><form id="addMemberForm"><label class="field" for="memberEmail">Mitglied hinzufügen oder reaktivieren</label><input id="memberEmail" type="email" placeholder="name@beispiel.ch" required><button class="btn primary" type="submit">Mitglied hinzufügen</button></form><div class="section"><label class="field" for="memberSearch">Mitglieder suchen</label><input id="memberSearch" type="search" placeholder="E-Mail suchen"><button class="btn secondary" id="refreshMembers" type="button">Liste aktualisieren</button><div id="membersList" class="members-list" aria-live="polite"></div></div><section class="section"><h2>News verwalten</h2><p class="small">Mehrere Nachrichten anlegen, bearbeiten, ausblenden oder löschen.</p><a class="btn secondary" href="./admin-news.html">Zur News-Verwaltung →</a></section><div class="section"><h2>Kundenpasswort ändern</h2><p class="small">Nach einer Änderung müssen sich alle Kundinnen und Kunden erneut anmelden.</p><form id="passwordChangeForm"><label class="field" for="newCustomerPassword">Neues gemeinsames Kundenpasswort (mind. 12 Zeichen)</label><input id="newCustomerPassword" type="password" minlength="12" maxlength="256" required autocomplete="new-password"><label class="field" for="confirmCustomerPassword">Passwort wiederholen</label><input id="confirmCustomerPassword" type="password" minlength="12" required autocomplete="new-password"><button class="btn primary" type="submit">Kundenpasswort ändern</button></form></div><button class="btn ghost" id="adminLogout" type="button">Admin abmelden</button></div><p id="adminStatus" role="status" aria-live="polite" class="small"></p></div></section><main class="app" id="protectedApp" hidden><div class="app-topbar"><div class="story-brand">LiORA<small>STORYAPP</small></div><a class="news-jump" id="newsJump" href="#storyNews">News<span id="newsBadge" hidden>Neu</span></a><details class="account-menu" id="accountMenu"><summary>Menü</summary><nav aria-label="StoryApp-Menü"><button type="button" id="showStory">Story erstellen</button><button type="button" id="showAvatars">Meine Avatare &amp; Basisstile</button><a id="supportEmailLink" href="mailto:elynagoes@outlook.com?subject=Story-App%20Support">Support per E-Mail<span>elynagoes@outlook.com</span></a><button type="button" id="logout" class="account-logout">Abmelden</button></nav></details></div>
+</aside><p class="small"><button type="button" class="btn ghost" id="openAdminLogin">Admin-Zugang</button></p><p class="small">Hilfe: <a href="mailto:elynagoes@outlook.com?subject=Story-App">Kontakt aufnehmen</a></p><nav class="login-links"><a href="https://nyradatenschutz.netlify.app" target="_blank" rel="noopener noreferrer">Datenschutz</a><a href="https://nyraimpressum.netlify.app" target="_blank" rel="noopener noreferrer">Impressum</a></nav><noscript>Bitte aktiviere JavaScript für die Anmeldung.</noscript></div></section><section id="adminScreen" class="login-shell" hidden><div class="login-card"><div class="eyebrow">LIORA Verwaltung</div><h1>Adminbereich</h1><div id="adminLoginArea"><form id="adminLoginForm"><label class="field" for="adminPassword">Admin-Passwort</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="btn primary" id="adminLoginSubmit" type="submit">Als Admin anmelden</button></form><button class="btn ghost" id="adminBack" type="button">Zur Kundenanmeldung</button></div><div id="adminDashboard" hidden><p class="small">Mitglieder verwalten und Kundenpasswort ändern. Änderungen werden direkt in Supabase gespeichert.</p><p id="memberCount" class="small"></p><form id="addMemberForm"><label class="field" for="memberEmail">Mitglied hinzufügen oder reaktivieren</label><input id="memberEmail" type="email" placeholder="name@beispiel.ch" required><button class="btn primary" type="submit">Mitglied hinzufügen</button></form><div class="section"><label class="field" for="memberSearch">Mitglieder suchen</label><input id="memberSearch" type="search" placeholder="E-Mail suchen"><button class="btn secondary" id="refreshMembers" type="button">Liste aktualisieren</button><div id="membersList" class="members-list" aria-live="polite"></div></div><section class="section"><h2>News verwalten</h2><p class="small">Mehrere Nachrichten anlegen, bearbeiten, ausblenden oder löschen.</p><a class="btn secondary" href="./admin-news.html">Zur News-Verwaltung →</a></section><div class="section"><h2>Kundenpasswort ändern</h2><p class="small">Nach einer Änderung müssen sich alle Kundinnen und Kunden erneut anmelden.</p><form id="passwordChangeForm"><label class="field" for="newCustomerPassword">Neues gemeinsames Kundenpasswort (mind. 12 Zeichen)</label><input id="newCustomerPassword" type="password" minlength="12" maxlength="256" required autocomplete="new-password"><label class="field" for="confirmCustomerPassword">Passwort wiederholen</label><input id="confirmCustomerPassword" type="password" minlength="12" required autocomplete="new-password"><button class="btn primary" type="submit">Kundenpasswort ändern</button></form></div><button class="btn ghost" id="adminLogout" type="button">Admin abmelden</button></div><button class="btn secondary" type="button" id="retryAdminRestore" hidden>Adminzugang erneut laden</button><p id="adminStatus" role="status" aria-live="polite" class="small"></p></div></section><main class="app" id="protectedApp" hidden><div class="app-topbar"><div class="story-brand">LiORA<small>STORYAPP</small></div><a class="news-jump" id="newsJump" href="#storyNews">News<span id="newsBadge" hidden>Neu</span></a><details class="account-menu" id="accountMenu"><summary>Menü</summary><nav aria-label="StoryApp-Menü"><button type="button" id="showStory">Story erstellen</button><button type="button" id="showAvatars">Meine Avatare &amp; Basisstile</button><a id="supportEmailLink" href="mailto:elynagoes@outlook.com?subject=Story-App%20Support">Support per E-Mail<span>elynagoes@outlook.com</span></a><button type="button" id="logout" class="account-logout">Abmelden</button></nav></details></div>
 <header class="hero"><div class="eyebrow">LIORA Story-Generator</div><h1>Deine Stories, ohne jedes Mal bei null zu beginnen.</h1><p>Erstelle Storys mit rotem Faden, einem konkreten Nutzen und einer passenden Umfrage: für mehr Austausch, Vertrauen und einen guten Grund, dir weiter zu folgen.</p></header>
 
 <section id="avatarManager" class="panel" hidden aria-labelledby="avatarManagerTitle">
@@ -857,6 +857,7 @@ const authBase='https://miipmstfeyfusbtebbkj.supabase.co';
 const authKey='sb_publishable_NIPIGps0iCV2g7DFkeFrgw_te9lJ7cf';
 const sessionKey='liora-story-customer-session-v2';
 const adminSessionKey='liora-story-admin-session-v2';
+let adminRestoreAttempt=0;
 let authToken=null,currentSession=null,rememberSession=true,authEpoch=0,adminToken=null,members=[];
 const presenceInterval=120000;
 const presenceWindow=300000;
@@ -948,16 +949,64 @@ async function restoreSession(){
 }
 $('#retrySessionRestore').addEventListener('click',restoreSession);
 $('#cancelSessionRestore').addEventListener('click',()=>{sessionRestoreAttempt++;lockApp('');});
-$('#openAdminLogin').addEventListener('click',()=>{$('#loginScreen').hidden=true;$('#adminScreen').hidden=false;$('#adminLoginArea').hidden=false;$('#adminDashboard').hidden=true;$('#adminStatus').textContent='';});
-$('#adminBack').addEventListener('click',()=>{$('#adminScreen').hidden=true;$('#loginScreen').hidden=false;});
-function adminLogout(){adminToken=null;window.dispatchEvent(new Event('liora-admin-session-changed'));try{sessionStorage.removeItem(adminSessionKey)}catch(e){}$('#adminDashboard').hidden=true;$('#adminLoginArea').hidden=false;$('#adminPassword').value='';$('#adminStatus').textContent='Admin abgemeldet.';}
+function setAdminRoute(active){
+ const url=new URL(location.href);
+ if(active){url.searchParams.set('admin','1');url.searchParams.delete('view');}
+ else{url.searchParams.delete('admin');url.searchParams.set('view','customer');}
+ history.replaceState(null,'',url.pathname+url.search+url.hash);
+}
+function showAdminScreen(){
+ sessionRestoreAttempt++;
+ $('#loginScreen').hidden=true;$('#protectedApp').hidden=true;$('#sessionRestoreScreen').hidden=true;$('#adminScreen').hidden=false;
+ setAdminRoute(true);
+}
+function readAdminSession(){
+ try{return sessionStorage.getItem(adminSessionKey)||'';}catch(e){return '';}
+}
+async function restoreAdminSession(token=readAdminSession()){
+ const attempt=++adminRestoreAttempt;
+ showAdminScreen();$('#retryAdminRestore').hidden=true;$('#adminDashboard').hidden=true;$('#adminLoginArea').hidden=!!token;
+ if(!token){$('#adminStatus').textContent='';return;}
+ $('#adminStatus').textContent='Deine Admin-Anmeldung wird wiederhergestellt …';
+ try{
+  const data=await edgeRequest('check-access',{},token);
+  if(attempt!==adminRestoreAttempt)return;
+  if(data.role!=='admin'){const error=new Error('Kein Adminzugang.');error.status=403;throw error;}
+  adminToken=token;$('#adminLoginArea').hidden=true;$('#adminDashboard').hidden=false;
+  window.dispatchEvent(new Event('liora-admin-session-changed'));
+ }catch(error){
+  if(attempt!==adminRestoreAttempt)return;
+  adminToken=null;$('#adminLoginArea').hidden=false;
+  if(error.status===401||error.status===403){
+   try{if(sessionStorage.getItem(adminSessionKey)===token)sessionStorage.removeItem(adminSessionKey);}catch(e){}
+   $('#adminStatus').textContent='Deine Admin-Anmeldung ist abgelaufen. Bitte erneut anmelden.';
+  }else{
+   $('#adminStatus').textContent='Deine Admin-Anmeldung ist noch gespeichert. Die Verbindung ist gerade nicht verfügbar. Bitte erneut laden.';
+   $('#retryAdminRestore').hidden=false;
+  }
+  return;
+ }
+ try{
+  await loadMembers();
+  if(attempt===adminRestoreAttempt)$('#adminStatus').textContent='Admin angemeldet.';
+ }catch(error){
+  if(attempt!==adminRestoreAttempt)return;
+  $('#adminStatus').textContent='Admin angemeldet. Die Mitgliederliste konnte gerade nicht geladen werden. Bitte erneut laden.';
+  $('#retryAdminRestore').hidden=false;
+ }
+}
+$('#retryAdminRestore').addEventListener('click',()=>restoreAdminSession());
+$('#openAdminLogin').addEventListener('click',()=>restoreAdminSession());
+$('#adminBack').addEventListener('click',()=>{adminRestoreAttempt++;setAdminRoute(false);$('#adminScreen').hidden=true;$('#loginScreen').hidden=false;});
+function adminLogout(){adminRestoreAttempt++;adminToken=null;window.dispatchEvent(new Event('liora-admin-session-changed'));try{sessionStorage.removeItem(adminSessionKey)}catch(e){}$('#adminDashboard').hidden=true;$('#adminLoginArea').hidden=false;$('#retryAdminRestore').hidden=true;$('#adminPassword').value='';$('#adminStatus').textContent='Admin abgemeldet.';
+}
 $('#adminLogout').addEventListener('click',adminLogout);
 async function adminCall(action,body={}){
  if(!adminToken)throw new Error('Bitte als Admin anmelden.');
  try{return await edgeRequest(action,body,adminToken)}catch(e){if(e.status===401||e.status===403){adminLogout();}throw e;}
 }
 $('#adminLoginForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=$('#adminLoginSubmit');btn.disabled=true;$('#adminStatus').textContent='Admin-Zugang wird geprüft …';
+ e.preventDefault();adminRestoreAttempt++;showAdminScreen();$('#retryAdminRestore').hidden=true;const btn=$('#adminLoginSubmit');btn.disabled=true;$('#adminStatus').textContent='Admin-Zugang wird geprüft …';
  try{const data=await edgeRequest('login-admin',{password:$('#adminPassword').value});adminToken=data.token;$('#adminPassword').value='';
   try{sessionStorage.setItem(adminSessionKey,adminToken)}catch(e){}$('#adminLoginArea').hidden=true;$('#adminDashboard').hidden=false;window.dispatchEvent(new Event('liora-admin-session-changed'));await loadMembers();$('#adminStatus').textContent='Admin angemeldet.';
  }catch(error){$('#adminStatus').textContent=error.message||'Admin-Anmeldung fehlgeschlagen.';}
@@ -1024,7 +1073,12 @@ $('#passwordChangeForm').addEventListener('submit',async e=>{
  if(!confirm('Kundenpasswort wirklich ändern? Alle Kundensitzungen werden ungültig.'))return;
  try{await adminCall('change-customer-password',{newPassword:a});$('#newCustomerPassword').value='';$('#confirmCustomerPassword').value='';$('#adminStatus').textContent='Kundenpasswort geändert. Alle Kundinnen und Kunden müssen sich erneut anmelden.';}catch(e){$('#adminStatus').textContent=e.message;}
 });
-(async()=>{if(new URLSearchParams(location.search).has('admin')){$('#loginScreen').hidden=true;$('#adminScreen').hidden=false;}else{await restoreSession();}try{const t=sessionStorage.getItem(adminSessionKey);if(t){const d=await edgeRequest('check-access',{},t);if(d.role==='admin'){adminToken=t;$('#adminLoginArea').hidden=true;$('#adminDashboard').hidden=false;window.dispatchEvent(new Event('liora-admin-session-changed'));await loadMembers();}}}catch(e){try{sessionStorage.removeItem(adminSessionKey)}catch(_){}}})();
+async function restoreAppAccess(){
+ const params=new URLSearchParams(location.search),token=readAdminSession();
+ if(params.has('admin')||(token&&params.get('view')!=='customer')){await restoreAdminSession(token);return;}
+ await restoreSession();
+}
+restoreAppAccess();
 window.addEventListener('storage',e=>{
  if(e.key!==sessionKey||e.newValue!==null||!rememberSession)return;
  // Ignore a queued removal event when a current session has already been written.
