@@ -2,3 +2,6 @@
 # This endpoint does not accept a browser-supplied owner email.
 [functions.avatar-profiles]
 verify_jwt = true
+
+[functions.story-news]
+verify_jwt = true

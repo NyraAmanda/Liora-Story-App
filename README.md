@@ -38,3 +38,21 @@ werden. Es werden ausschliesslich die vorhandenen Supabase-Umgebungsvariablen
 verwendet; keine Service-Schlüssel gehören in die statische App oder Git.
 
 Tests: `node --test tests/*.test.mjs`.
+
+## News aus dem Adminbereich
+
+`news.js` lädt die aktuelle veröffentlichte Nachricht für angemeldete Kundinnen.
+Der News-Link oben springt zum Bereich am Seitenende. Bei ungelesenen Änderungen
+pulsiert er dezent; `prefers-reduced-motion` deaktiviert die Animation.
+
+Admins bearbeiten Überschrift, Nachricht, optionalen HTTPS-Link und Sichtbarkeit
+im bestehenden Adminbereich. Die neue Edge Function `story-news` prüft für jeden
+Schreibzugriff den bestehenden Admin-Token über `check-access`. Kundentokens
+können keine News veröffentlichen oder ausgeblendete Entwürfe lesen.
+
+Vor der Veröffentlichung der statischen Dateien die Migration
+`202611290003_story_app_news.sql` anwenden und `story-news` bereitstellen.
+Der bestehende JWT-Gateway-Schutz bleibt aktiv. Nachrichten werden als Text
+angezeigt, nicht als ausführbares HTML. Versionsprüfungen verhindern unbemerktes
+Überschreiben durch ein zweites Adminfenster. Es wird kein Mailinglisten-Abo
+angelegt und es werden keine Newsletter-E-Mails versendet.
