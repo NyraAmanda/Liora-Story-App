@@ -7,6 +7,7 @@
  const MAX_PROFILES=3;
  const mapping={name:'profileName',description:'profileDescription',personality:'profilePersonality',base_style:'profileBaseStyle',colors:'profileColors',image_style:'profileImageStyle',font:'profileFont'};
  const analysisPrompt='Hilf mir, einen wiederverwendbaren Basisstil für meine Avatar-Storys zu beschreiben. Bitte mich um 3–5 bisherige Story-Slides und warte auf die Bilder. Sind sie bereits hochgeladen, nutze sie direkt. Analysiere wiederkehrende Farben, Schriftwirkung, Text-Hierarchie, Abstände, Bildsprache und Stimmung. Bewahre meinen erkennbaren Stil. Erfinde keine Schriftnamen; kennzeichne Farbwerte als Schätzungen. Übernimm keine Personenidentitäten oder bisherigen Storytexte. Beschreibe keine fest vorgeschriebenen Collagen, Raster, Textmengen, dekorativen Textwirkungen, Outfits oder einzelnen Szenen; diese werden pro Story separat gewählt. Gib die fertige Basis-Stilbeschreibung in genau einer kopierbaren Textbox aus, ohne Überschrift innerhalb der Box. Erstelle keine Bilder.';
+ let manualSettings=null;
  let profiles=[],editing=null,selected=null,preview='',dirty=false,busy=false,imageBusy=false,epoch=0,imageEpoch=0,loadEpoch=0,sessionId='';
  const session=()=>{const s=bridge.getSession();return s?s.email.toLowerCase()+':'+s.epoch:'';};
  const status=(id,text)=>{$(id).textContent=text;};
@@ -14,6 +15,12 @@
  for(const [source,target] of [['style','profileImageStyle'],['font','profileFont']]){
   for(const option of $(source).options)$(target).append(option.cloneNode(true));
  }
+ const descriptionPrompt='Beschreibe meinen Avatar anhand des hochgeladenen Bildes in 3–4 kurzen Sätzen, insgesamt höchstens 500 Zeichen. Nenne nur sichtbare feste Merkmale: Gesichtsform, Augenfarbe, Hautmerkmale, Haarfarbe, Haarlänge und Haarstruktur. Lass Kleidung, Accessoires, Pose und Hintergrund weg. Erfinde keine Herkunft oder Persönlichkeit; kennzeichne unklare Merkmale vorsichtig. Fehlt das Bild, bitte mich zuerst um den Upload. Gib nur die Beschreibung in einer kopierbaren Textbox aus. Erstelle kein Bild.';
+ $('avatarDescriptionPrompt').value=descriptionPrompt;
+ $('copyAvatarDescriptionPrompt').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(descriptionPrompt);status('avatarDescriptionCopyStatus','✓ Kopiert. In ChatGPT einfügen, Avatarbild hochladen und die Beschreibung hier übernehmen.');}
+  catch(error){const field=$('avatarDescriptionPrompt');field.closest('details').open=true;field.focus();field.select();status('avatarDescriptionCopyStatus','Bitte den angezeigten Beschreibungsprompt manuell kopieren.');}
+ });
  $('profileStylePrompt').value=analysisPrompt;
  function showPage(page){
   const avatars=page==='avatars';
@@ -78,7 +85,8 @@
   $('clearAvatarSelection').setAttribute('aria-pressed',String(!selected));
   const image=$('selectedAvatarPreview');image.hidden=!selected?.preview;
   if(selected?.preview)image.src=selected.preview;else image.removeAttribute('src');
-  status('selectedAvatarInfo',selected?'Ausgewählt: '+selected.name+'. Basisstil übernommen. Änderungen im Story-Bereich ändern dein gespeichertes Profil nicht.':'Du kannst ein Profil unter „Meine Avatare & Basisstile“ anlegen.');
+  status('selectedAvatarInfo',selected?'Ausgewählt: '+selected.name+'. Die feste Grundlage kommt aus deinem Profil. Änderungen daran bitte beim Avatar speichern.':'Ohne ausgewähltes Avatarprofil kannst du deine Angaben unter „Mein Stil“ selbst ausfüllen.');
+  bridge.setProfileMode?.(selected);
  }
  async function loadProfiles(){
   if(!sessionId)return;
@@ -90,7 +98,7 @@
    profiles=Array.isArray(data.profiles)?data.profiles:[];
    if(selected){
     const latest=profiles.find(profile=>profile.id===selected.id);
-    if(!latest){selected=null;bridge.invalidate();}
+    if(!latest){clearSelection();}
     // Keep the current story settings unchanged until explicitly selected again.
    }
    renderList();renderPicker();
@@ -98,13 +106,21 @@
   }catch(error){if(currentEpoch!==epoch||request!==loadEpoch)return;status('avatarManagerStatus',error.message);status('avatarPickerStatus',error.message);}
  }
  function selectProfile(profile){
+  if(!selected)manualSettings=bridge.captureManualSettings?.()||null;
   selected=profile;bridge.apply(profile);renderPicker();status('avatarPickerStatus','Profil übernommen. Avatarbild bitte zusätzlich im Chat hochladen.');
  }
- $('clearAvatarSelection').addEventListener('click',()=>{if(!busy){selected=null;bridge.invalidate();renderPicker();status('avatarPickerStatus','Eigene Angaben aktiv. Übernommene Werte kannst du im Story-Bereich anpassen.');}});
+ function clearSelection(){
+  selected=null;bridge.restoreManualSettings?.(manualSettings);manualSettings=null;bridge.invalidate();renderPicker();
+ }
+ $('clearAvatarSelection').addEventListener('click',()=>{if(!busy){clearSelection();status('avatarPickerStatus','Eigene Angaben aktiv. Deinen Basisstil kannst du unter „Mein Stil“ selbst ausfüllen.');}});
+ $('editSelectedAvatarStyle').addEventListener('click',()=>{
+  if(busy||!selected||!discard())return;
+  resetEditor(profiles.find(profile=>profile.id===selected.id)||selected);navigate('avatars');
+ });
  $('selectedAvatarProfile').addEventListener('change',()=>{
   if(busy){$('selectedAvatarProfile').value=selected?.id||'';return;}
   const profile=profiles.find(p=>p.id===$('selectedAvatarProfile').value);
-  if(profile)selectProfile(profile);else{selected=null;bridge.invalidate();renderPicker();}
+  if(profile)selectProfile(profile);else clearSelection();
  });
  $('newAvatar').addEventListener('click',()=>{if(!busy&&profiles.length<MAX_PROFILES&&discard())resetEditor();});
  $('reloadAvatars').addEventListener('click',()=>{if(!busy&&discard()){resetEditor();loadProfiles();}});
@@ -154,7 +170,7 @@
   try{
    await bridge.request('delete',{id:profile.id,expectedUpdatedAt:profile.updated_at});
    if(currentEpoch!==epoch)return;
-   profiles=profiles.filter(p=>p.id!==profile.id);if(selected?.id===profile.id){selected=null;bridge.invalidate();}
+   profiles=profiles.filter(p=>p.id!==profile.id);if(selected?.id===profile.id)clearSelection();
    resetEditor();renderPicker();status('avatarEditorStatus','Profil entfernt.');
   }catch(error){if(currentEpoch===epoch)status('avatarEditorStatus',error.message);}
   finally{if(currentEpoch===epoch){busy=false;form.inert=false;}}
@@ -166,11 +182,11 @@
  function onSession(){
   const next=session();if(next===sessionId)return;
   if(selected)bridge.clearApplied?.();
-  sessionId=next;epoch++;loadEpoch++;profiles=[];selected=null;busy=false;form.inert=false;resetEditor();renderPicker();
-  status('avatarManagerStatus','');status('avatarPickerStatus','');status('profileStyleCopyStatus','');
+  sessionId=next;epoch++;loadEpoch++;profiles=[];selected=null;manualSettings=null;busy=false;form.inert=false;resetEditor();renderPicker();
+  status('avatarManagerStatus','');status('avatarPickerStatus','');status('profileStyleCopyStatus','');status('avatarDescriptionCopyStatus','');
   if(sessionId)loadProfiles();
  }
- window.lioraAvatarProfiles={getPromptContext:()=>selected&&sessionId===session()?'GESPEICHERTE FIGUR: '+selected.name+'\nFeste Merkmale: '+selected.description+'\nPersönlichkeit (bei Mimik, Gestik und Sprache berücksichtigen): '+selected.personality+'\nDas Vorschaubild aus der StoryApp wurde NICHT an diesen Chat übertragen. Fordere das Avatar-Referenzbild im Chat an und warte auf den Upload. Nutze die hier beschriebene Persönlichkeit; stelle sie nicht durch einen neutralen Standardcharakter zurück.':''};
+ window.lioraAvatarProfiles={reapplyBasis:()=>{if(selected)bridge.apply(selected);},hasSelectedProfile:()=>!!selected&&sessionId===session(),getPromptContext:()=>selected&&sessionId===session()?'GESPEICHERTE FIGUR: '+selected.name+'\nFeste Merkmale: '+selected.description+'\nPersönlichkeit (bei Mimik, Gestik und Sprache berücksichtigen): '+selected.personality+'\nDas Vorschaubild aus der StoryApp wurde NICHT an diesen Chat übertragen. Fordere das Avatar-Referenzbild im Chat an und warte auf den Upload. Nutze die hier beschriebene Persönlichkeit; stelle sie nicht durch einen neutralen Standardcharakter zurück.':''};
  window.addEventListener('liora-session-changed',onSession);
  window.addEventListener('beforeunload',event=>{if(dirty&&sessionId){event.preventDefault();event.returnValue='';}});
  resetEditor();onSession();

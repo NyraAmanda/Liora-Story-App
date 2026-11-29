@@ -17,6 +17,12 @@ Supabase Edge Function `avatar-profiles`.
 - Feste Merkmale und Persönlichkeit werden ohne Vorschaubild an den fertigen
   Prompt angehängt; die bestehende Prompt-API muss nicht verändert werden.
 - Profile werden nur ausdrücklich gespeichert, nicht bei jeder Storyänderung.
+- Bei ausgewähltem Profil sind die doppelten Basisfelder in „Mein Stil“
+  ausgeblendet. Änderungen erfolgen ausschliesslich im Avatarprofil. Ohne
+  Auswahl sind manuelle Angaben möglich; beim Abwählen werden die vorherigen
+  manuellen Basiswerte wiederhergestellt.
+- Ein kurzer Kopierprompt hilft, aus dem im Chat hochgeladenen Avatarbild eine
+  knappe Beschreibung der sichtbaren festen Merkmale zu erstellen.
 - Versionsprüfung verhindert unbemerktes Überschreiben durch ein zweites Gerät.
 - Entfernen markiert Profile als gelöscht; die Zeilen bleiben wiederherstellbar.
 - Keine öffentliche Bildablage und keine Profil-Caches im Service Worker.
