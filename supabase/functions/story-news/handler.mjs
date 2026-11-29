@@ -31,12 +31,16 @@ export function createNewsHandler({verifySession,repository}){
    if(!body||typeof body.token!=='string'||!body.token||body.token.length>8192)throw new NewsError(401,'Bitte anmelden.');
    const session=await verifySession(body.token);
    if(!['customer','admin'].includes(session?.role))throw new NewsError(403,'Kein Zugriff.');
-   if(body.action==='read')return reply(200,{success:true,news:await repository.read(session.role==='admin')});
-   if(body.action!=='save')throw new NewsError(400,'Unbekannte Aktion.');
+   if(body.action==='read'){const result=await repository.read(session.role==='admin');const items=Array.isArray(result)?result:result?[result]:[];return reply(200,{success:true,news:items.reduce((latest,item)=>!latest||item.updated_at>latest.updated_at?item:latest,null),items});}
+   if(!['save','delete'].includes(body.action))throw new NewsError(400,'Unbekannte Aktion.');
    if(session.role!=='admin')throw new NewsError(403,'Nur die Administratorin darf News ändern.');
-   const news=validateNews(body.news);
+   const id=body.id??null;
+   if(id!==null&&(!Number.isSafeInteger(id)||id<1))throw new NewsError(400,'Ungültige News-ID.');
+   if((id!==null||body.action==='delete')&&!body.expectedUpdatedAt)throw new NewsError(400,'Version fehlt. Bitte neu laden.');
    if(body.expectedUpdatedAt!==null&&body.expectedUpdatedAt!==undefined&&(typeof body.expectedUpdatedAt!=='string'||!Number.isFinite(Date.parse(body.expectedUpdatedAt))))throw new NewsError(400,'Ungültige Version. Bitte neu laden.');
-   return reply(200,{success:true,news:await repository.save(news,body.expectedUpdatedAt||null)});
+   if(body.action==='delete'){if(id===null)throw new NewsError(400,'News-ID fehlt.');await repository.remove(id,body.expectedUpdatedAt);return reply(200,{success:true});}
+   const news=validateNews(body.news);
+   return reply(200,{success:true,news:await repository.save(news,body.expectedUpdatedAt||null,id)});
   }catch(error){
    const status=error instanceof NewsError?error.status:500;
    return reply(status,{success:false,error:status===500?'News konnten gerade nicht geladen oder gespeichert werden.':error.message});
