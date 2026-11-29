@@ -35,3 +35,13 @@ test('stale list response cannot leak profiles after logout',async()=>{
 test('selecting a stored profile does not save it or include its preview in prompt',async()=>{
  const x=setup();x.setRecords([{id:'stored',name:'Lian',description:'Ruhig',personality:'Warm',preview:'data:image/webp;base64,private',updated_at:'date'}]);await x.login();x.$('selectedAvatarProfile').value='stored';await x.$('selectedAvatarProfile').emit('change');assert.equal(x.applyCalls.length,1);assert.equal(x.$('selectedAvatarPreview').src,'data:image/webp;base64,private');assert(!x.context.window.lioraAvatarProfiles.getPromptContext().includes('private'));assert(x.context.window.lioraAvatarProfiles.getPromptContext().includes('Lian'));
 });
+test('avatar bubbles select profiles and expose selected state',async()=>{
+ const x=setup();x.setRecords([{id:'one',name:'Nyra',description:'Kupferrot',personality:'Frech',preview:'data:image/webp;base64,example',updated_at:'version'},{id:'two',name:'Lian Mirror',preview:'',updated_at:'version'}]);await x.login();
+ const bubbles=x.$('avatarBubbles');assert.equal(bubbles.children.length,2);assert.equal(bubbles.children[0].children[0].children[0].tagName,'IMG');assert.equal(bubbles.children[1].children[0].textContent,'LM');
+ await bubbles.children[0].emit('click');assert.equal(x.applyCalls[0].name,'Nyra');assert.equal(x.$('avatarBubbles').children[0].attrs['aria-pressed'],'true');
+});
+test('three profiles disable creation but existing profiles remain editable',async()=>{
+ const x=setup();x.setRecords(['A','B','C'].map((name,i)=>({id:String(i),name,preview:'',updated_at:'version'})));await x.login();
+ assert.equal(x.$('newAvatar').disabled,true);assert.equal(x.$('saveAvatarProfile').disabled,true);assert(x.$('avatarProfileCount').textContent.startsWith('3 von 3'));
+ await x.$('avatarProfileList').children[0].emit('click');assert.equal(x.$('saveAvatarProfile').disabled,false);assert.equal(x.$('profileName').value,'A');
+});

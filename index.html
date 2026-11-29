@@ -105,17 +105,18 @@ input[type=password],input[type=search],input[type=email]{width:100%;border:1px 
 <p class="small">In einem Instagram- oder anderen App-Browser? Öffne den Link zuerst in Safari oder Chrome. Die Bezeichnungen können je nach Browser abweichen. Für Anmeldung und Prompt-Erstellung brauchst du weiterhin Internet und deinen StoryApp-Zugang. Beim ersten Start der installierten App kann eine erneute Anmeldung nötig sein.</p>
 </details>
 </aside>
+<section class="login-shell" id="sessionRestoreScreen" hidden><div class="login-card"><div class="eyebrow">LIORA StoryApp</div><h1>Gleich wieder da. 💜</h1><p id="sessionRestoreStatus" role="status" aria-live="polite">Deine gespeicherte Anmeldung wird geprüft …</p><button class="btn primary" type="button" id="retrySessionRestore" hidden>Verbindung erneut prüfen</button><button class="btn ghost" type="button" id="cancelSessionRestore">Zur Anmeldung</button></div></section>
 <section class="login-shell" id="loginScreen"><div class="login-card"><img class="liora-banner" src="https://img.tentary.com/file_00000000ef488246aaf6fb041178b684_55872147315308807-1793802589.png?width=1100" alt="LIORA – kreativer Workspace" loading="eager" decoding="async"><div class="eyebrow">LIORA Story-App</div><h1>Schön, dass du da bist. 💜</h1><p>Herzlichen Glückwunsch zum Kauf deiner StoryApp und danke für dein Vertrauen! Gib deinem KI-Avatar Persönlichkeit und entwickle Storys, die zu dir passen – vom kleinen Alltagsmoment bis zur eigenen Idee.</p><div class="login-guide"><strong>So einfach startest du:</strong><ol><li>Gib die E-Mail-Adresse ein, mit der dein StoryApp-Zugang freigeschaltet ist.</li><li>Gib das gemeinsame Kundenpasswort ein, das du beim Kauf erhalten hast.</li><li>Danach kannst du sofort deinen Story-Prompt erstellen und in ChatGPT verwenden.</li></ol><p>Wenn du einen Avatar zeigen möchtest, halte dein Avatarbild bereit. Eine Outfitinspiration kannst du später im Chat hochladen.</p></div><p>Ich wünsche dir viel Spass beim Ausprobieren und viele schöne Story-Momente!<br><strong>Deine Nyra</strong></p><form id="loginForm"><label class="field" for="loginEmail">Deine E-Mail-Adresse</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="name@beispiel.ch" style="width:100%;padding:14px;border:2px solid #aa87d0;border-radius:12px;font:inherit"><label class="field" for="loginPassword">Dein Kundenpasswort</label><input id="loginPassword" type="password" autocomplete="current-password" required style="width:100%;padding:14px;border:2px solid #aa87d0;border-radius:12px;font:inherit"><label style="display:flex;align-items:center;gap:9px;margin-top:16px;cursor:pointer"><input id="rememberLogin" type="checkbox" checked style="accent-color:#7657a8"> Angemeldet bleiben</label><button class="btn primary" id="loginSubmit" type="submit">Bei LIORA anmelden</button><p id="loginStatus" class="small" role="status" aria-live="polite"></p></form><aside class="affiliate-login" aria-labelledby="affiliate-title">
 <h2 id="affiliate-title">Partnerprogramm beitreten und 50 % Provision bei Weiterempfehlung erhalten 💜</h2>
 <p>Du bist begeistert von der LIORA StoryApp? Erzähl davon weiter. Für jeden Kauf über deinen persönlichen Affiliate-Link erhältst du <strong>50 % Provision</strong>.</p>
 <p><strong>Den Link zum Partnerprogramm findest du nach der Anmeldung in der StoryApp.</strong></p>
-</aside><p class="small"><button type="button" class="btn ghost" id="openAdminLogin">Admin-Zugang</button></p><p class="small">Hilfe: <a href="mailto:elynagoes@outlook.com?subject=Story-App">Kontakt aufnehmen</a></p><nav class="login-links"><a href="https://nyradatenschutz.netlify.app" target="_blank" rel="noopener noreferrer">Datenschutz</a><a href="https://nyraimpressum.netlify.app" target="_blank" rel="noopener noreferrer">Impressum</a></nav><noscript>Bitte aktiviere JavaScript für die Anmeldung.</noscript></div></section><section id="adminScreen" class="login-shell" hidden><div class="login-card"><div class="eyebrow">LIORA Verwaltung</div><h1>Adminbereich</h1><div id="adminLoginArea"><form id="adminLoginForm"><label class="field" for="adminPassword">Admin-Passwort</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="btn primary" id="adminLoginSubmit" type="submit">Als Admin anmelden</button></form><button class="btn ghost" id="adminBack" type="button">Zur Kundenanmeldung</button></div><div id="adminDashboard" hidden><p class="small">Mitglieder verwalten und Kundenpasswort ändern. Änderungen werden direkt in Supabase gespeichert.</p><p id="memberCount" class="small"></p><form id="addMemberForm"><label class="field" for="memberEmail">Mitglied hinzufügen oder reaktivieren</label><input id="memberEmail" type="email" placeholder="name@beispiel.ch" required><button class="btn primary" type="submit">Mitglied hinzufügen</button></form><div class="section"><label class="field" for="memberSearch">Mitglieder suchen</label><input id="memberSearch" type="search" placeholder="E-Mail suchen"><button class="btn secondary" id="refreshMembers" type="button">Liste aktualisieren</button><div id="membersList" class="members-list" aria-live="polite"></div></div><div class="section"><h2>Kundenpasswort ändern</h2><p class="small">Nach einer Änderung müssen sich alle Kundinnen und Kunden erneut anmelden.</p><form id="passwordChangeForm"><label class="field" for="newCustomerPassword">Neues gemeinsames Kundenpasswort (mind. 12 Zeichen)</label><input id="newCustomerPassword" type="password" minlength="12" maxlength="256" required autocomplete="new-password"><label class="field" for="confirmCustomerPassword">Passwort wiederholen</label><input id="confirmCustomerPassword" type="password" minlength="12" required autocomplete="new-password"><button class="btn primary" type="submit">Kundenpasswort ändern</button></form></div><button class="btn ghost" id="adminLogout" type="button">Admin abmelden</button></div><p id="adminStatus" role="status" aria-live="polite" class="small"></p></div></section><main class="app" id="protectedApp" hidden><div style="text-align:right;margin-bottom:12px"><button class="btn ghost" type="button" id="logout">Abmelden</button></div>
+</aside><p class="small"><button type="button" class="btn ghost" id="openAdminLogin">Admin-Zugang</button></p><p class="small">Hilfe: <a href="mailto:elynagoes@outlook.com?subject=Story-App">Kontakt aufnehmen</a></p><nav class="login-links"><a href="https://nyradatenschutz.netlify.app" target="_blank" rel="noopener noreferrer">Datenschutz</a><a href="https://nyraimpressum.netlify.app" target="_blank" rel="noopener noreferrer">Impressum</a></nav><noscript>Bitte aktiviere JavaScript für die Anmeldung.</noscript></div></section><section id="adminScreen" class="login-shell" hidden><div class="login-card"><div class="eyebrow">LIORA Verwaltung</div><h1>Adminbereich</h1><div id="adminLoginArea"><form id="adminLoginForm"><label class="field" for="adminPassword">Admin-Passwort</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="btn primary" id="adminLoginSubmit" type="submit">Als Admin anmelden</button></form><button class="btn ghost" id="adminBack" type="button">Zur Kundenanmeldung</button></div><div id="adminDashboard" hidden><p class="small">Mitglieder verwalten und Kundenpasswort ändern. Änderungen werden direkt in Supabase gespeichert.</p><p id="memberCount" class="small"></p><form id="addMemberForm"><label class="field" for="memberEmail">Mitglied hinzufügen oder reaktivieren</label><input id="memberEmail" type="email" placeholder="name@beispiel.ch" required><button class="btn primary" type="submit">Mitglied hinzufügen</button></form><div class="section"><label class="field" for="memberSearch">Mitglieder suchen</label><input id="memberSearch" type="search" placeholder="E-Mail suchen"><button class="btn secondary" id="refreshMembers" type="button">Liste aktualisieren</button><div id="membersList" class="members-list" aria-live="polite"></div></div><div class="section"><h2>Kundenpasswort ändern</h2><p class="small">Nach einer Änderung müssen sich alle Kundinnen und Kunden erneut anmelden.</p><form id="passwordChangeForm"><label class="field" for="newCustomerPassword">Neues gemeinsames Kundenpasswort (mind. 12 Zeichen)</label><input id="newCustomerPassword" type="password" minlength="12" maxlength="256" required autocomplete="new-password"><label class="field" for="confirmCustomerPassword">Passwort wiederholen</label><input id="confirmCustomerPassword" type="password" minlength="12" required autocomplete="new-password"><button class="btn primary" type="submit">Kundenpasswort ändern</button></form></div><button class="btn ghost" id="adminLogout" type="button">Admin abmelden</button></div><p id="adminStatus" role="status" aria-live="polite" class="small"></p></div></section><main class="app" id="protectedApp" hidden><div class="app-topbar"><details class="account-menu" id="accountMenu"><summary>Menü</summary><nav aria-label="StoryApp-Menü"><button type="button" id="showStory">Story erstellen</button><button type="button" id="showAvatars">Meine Avatare &amp; Basisstile</button><a id="supportEmailLink" href="mailto:elynagoes@outlook.com?subject=Story-App%20Support">Support per E-Mail<span>elynagoes@outlook.com</span></a><button type="button" id="logout" class="account-logout">Abmelden</button></nav></details></div>
 <header class="hero"><img class="liora-banner" src="https://img.tentary.com/file_00000000ef488246aaf6fb041178b684_55872147315308807-1793802589.png?width=1100" alt="LIORA – kreativer Workspace" loading="eager" decoding="async"><div class="eyebrow">LIORA Story-Generator</div><h1>Deine Stories, ohne jedes Mal bei null zu beginnen.</h1><p>Erstelle Storys mit rotem Faden, einem konkreten Nutzen und einer passenden Umfrage: für mehr Austausch, Vertrauen und einen guten Grund, dir weiter zu folgen.</p></header>
-<nav class="avatar-nav" aria-label="StoryApp-Bereiche"><button class="btn primary" type="button" id="showStory">Story erstellen</button><button class="btn secondary" type="button" id="showAvatars">Meine Avatare &amp; Basisstile</button></nav>
+
 <section id="avatarManager" class="panel" hidden aria-labelledby="avatarManagerTitle">
 <h2 id="avatarManagerTitle" tabindex="-1">Meine Avatare &amp; Basisstile</h2>
-<p>Lege deine Figuren einmal an und wähle sie für neue Storys aus. Gespeicherte Profile sind mit deinem Kundenzugang verknüpft und auf deinen anderen Geräten verfügbar.</p>
-<div class="avatar-manager-grid"><div><button class="btn secondary" type="button" id="newAvatar">＋ Avatar anlegen</button> <button class="btn ghost" type="button" id="reloadAvatars">Neu laden</button><div id="avatarProfileList" class="avatar-profile-list" aria-label="Gespeicherte Avatare"></div></div>
+<p>Lege deine Figuren einmal an und wähle sie für neue Storys aus. Du kannst maximal drei Profile speichern. Sie sind mit deinem Kundenzugang verknüpft und auf deinen anderen Geräten verfügbar.</p>
+<div class="avatar-manager-grid"><div><button class="btn secondary" type="button" id="newAvatar">＋ Avatar anlegen</button> <button class="btn ghost" type="button" id="reloadAvatars">Neu laden</button><p id="avatarProfileCount" class="small" aria-live="polite">0 von 3 Profilen</p><div id="avatarProfileList" class="avatar-profile-list" role="group" aria-label="Gespeicherte Avatare bearbeiten"></div></div>
 <form id="avatarProfileForm"><h3 id="avatarEditorTitle">Avatar anlegen</h3>
 <label class="field" for="profileName">Name</label><input id="profileName" maxlength="80" required type="text" placeholder="Zum Beispiel Nyra oder Lian">
 <label class="field" for="profilePreviewFile">Vorschaubild (optional)</label><input id="profilePreviewFile" type="file" accept="image/png,image/jpeg,image/webp"><img id="profilePreview" class="avatar-preview" alt="Avatar-Vorschau" hidden><button class="btn ghost" id="removeProfilePreview" type="button" hidden>Vorschaubild entfernen</button>
@@ -131,7 +132,7 @@ input[type=password],input[type=search],input[type=email]{width:100%;border:1px 
 <div class="actions"><button class="btn primary" id="saveAvatarProfile" type="submit">Profil speichern</button><button class="btn secondary" id="useAvatarProfile" type="button" disabled>Für diese Story auswählen</button><button class="btn ghost" id="deleteAvatarProfile" type="button" hidden>Profil entfernen</button></div>
 <p id="avatarEditorStatus" class="small" role="status" aria-live="polite"></p>
 </form></div><p id="avatarManagerStatus" role="status" aria-live="polite"></p></section>
-<section class="avatar-picker panel" id="storyAvatarPicker"><label class="field" for="selectedAvatarProfile">Gespeicherten Avatar auswählen</label><select id="selectedAvatarProfile"><option value="">Eigene Einstellungen verwenden</option></select><div class="avatar-selected"><img id="selectedAvatarPreview" class="avatar-preview small-preview" alt="Vorschau der ausgewählten Figur" hidden><p id="selectedAvatarInfo" class="small">Du kannst ein Profil unter „Meine Avatare &amp; Basisstile“ anlegen.</p></div><p class="small">Das Vorschaubild dient nur zur Orientierung. Lade dein Avatarbild zusätzlich direkt in ChatGPT hoch.</p><p id="avatarPickerStatus" class="small" role="status" aria-live="polite"></p></section>
+<section class="avatar-picker panel" id="storyAvatarPicker"><p class="field"><strong>Deinen Avatar auswählen</strong></p><p class="small">Tippe auf eine Bild-Bubble. Maximal drei gespeicherte Profile pro Kundenzugang.</p><div id="avatarBubbles" class="avatar-bubbles" role="group" aria-label="Avatar für diese Story auswählen"></div><button class="btn ghost" id="clearAvatarSelection" type="button">Eigene Angaben verwenden</button><select id="selectedAvatarProfile" hidden aria-label="Gespeicherten Avatar auswählen"><option value="">Eigene Einstellungen verwenden</option></select><div class="avatar-selected"><img id="selectedAvatarPreview" class="avatar-preview small-preview" alt="Vorschau der ausgewählten Figur" hidden><p id="selectedAvatarInfo" class="small">Du kannst ein Profil unter „Meine Avatare &amp; Basisstile“ anlegen.</p></div><p class="small">Das Vorschaubild dient nur zur Orientierung. Lade dein Avatarbild zusätzlich direkt in ChatGPT hoch.</p><p id="avatarPickerStatus" class="small" role="status" aria-live="polite"></p></section>
 <div class="layout" id="storyWorkspace">
 <section class="panel">
 <form id="storyForm"><div class="new-content-start"><div><strong>Bereit für eine neue Story?</strong><p>Setzt Anlass, Ergänzung und Story-Ziel zurück. Dein persönlicher Stil bleibt erhalten.</p></div><button class="btn" type="button" id="startNewContent">＋ Neuen Content starten</button><p id="newContentStatus" class="new-content-status" role="status" aria-live="polite"></p></div><div class="section"><h2>Deine Story</h2><label class="field" for="storyDirection">Welche Art Story möchtest du?</label><select id="storyDirection"><option value="daily">Alltag &amp; Persönlichkeit</option><option value="business">Mehrwert &amp; Vertrauen</option><option value="mixed" hidden>Alltag und Business</option></select><p id="storyDirectionHelp" class="small"></p><label class="field" for="occasion">Worum geht es heute?</label><textarea id="occasion" placeholder="Optional: deine konkrete Situation oder Idee"></textarea><p id="productScreenshotHelp" class="help" hidden>Lade deine Produkt-Screenshots später im Chat hoch. LIORA entwickelt daraus eine Story, die eine konkrete Frage deiner Zielgruppe beantwortet und zeigt, wobei dein Produkt hilft.</p><div><label class="field" for="slideCount">Anzahl Slides pro Story</label><select id="slideCount"><option value="1">1 Slide</option><option value="3">3 Slides</option><option value="5" selected>5 Slides</option></select></div></div>
@@ -880,13 +881,17 @@ function setLoginStatus(message,kind='error'){
 }
 function lockApp(message=''){
  authEpoch++;authToken=null;currentSession=null;window.dispatchEvent(new Event('liora-session-changed'));clearStoredCustomer();$('#protectedApp').hidden=true;$('#loginScreen').hidden=false;
- $('#adminScreen').hidden=true;setLoginStatus(message,message==='Du bist abgemeldet.'?'info':'error');
+ $('#adminScreen').hidden=true;$('#sessionRestoreScreen').hidden=true;setLoginStatus(message,message==='Du bist abgemeldet.'?'info':'error');
 }
 function activateSession(token,email,remember=true){
  lastPresenceCheck=Date.now();
  authToken=token;currentSession={token,email};rememberSession=remember;
- try{clearStoredCustomer();(remember?localStorage:sessionStorage).setItem(sessionKey,JSON.stringify(currentSession));}catch(e){}
- $('#loginScreen').hidden=true;$('#adminScreen').hidden=true;$('#protectedApp').hidden=false;
+ // Replace the remembered session atomically: removing it first signs out other tabs.
+ try{
+  if(remember){localStorage.setItem(sessionKey,JSON.stringify(currentSession));sessionStorage.removeItem(sessionKey);}
+  else sessionStorage.setItem(sessionKey,JSON.stringify(currentSession));
+ }catch(e){}
+ $('#loginScreen').hidden=true;$('#adminScreen').hidden=true;$('#sessionRestoreScreen').hidden=true;$('#protectedApp').hidden=false;
  $('#loginPassword').removeAttribute('aria-invalid');setLoginStatus('','info');window.dispatchEvent(new Event('liora-session-changed'));
 }
 async function edgeRequest(action,body={},token=null){
@@ -909,14 +914,35 @@ $('#loginForm').addEventListener('submit',async e=>{
  finally{btn.disabled=false;}
 });
 $('#logout').addEventListener('click',()=>{lockApp('Du bist abgemeldet.');$('#loginPassword').value='';});
-async function restoreSession(){
- let saved=null,remember=true;
- for(const [storage,keep] of [[localStorage,true],[sessionStorage,false]])try{const raw=storage.getItem(sessionKey);if(raw){saved=JSON.parse(raw);remember=keep;break;}}catch(e){}
- if(!saved?.token)return;
- setLoginStatus('Dein Zugang wird überprüft …','info');
- try{const data=await edgeRequest('check-access',{},saved.token);if(data.role!=='customer')throw new Error('Kein Kundenzugang');activateSession(saved.token,data.email,remember);}
- catch(error){if(error.status===401||error.status===403)lockApp('Deine Anmeldung ist nicht mehr gültig. Möglicherweise wurde das Kundenpasswort geändert. Das aktuelle Passwort findest du im Mitgliederbereich. Bitte melde dich erneut an.');else setLoginStatus('Verbindung zur Zugangsprüfung fehlgeschlagen. Bitte erneut versuchen.');}
+let sessionRestoreAttempt=0;
+function showSessionRestore(message,retry=false){
+ $('#loginScreen').hidden=true;$('#protectedApp').hidden=true;$('#adminScreen').hidden=true;
+ $('#sessionRestoreScreen').hidden=false;$('#sessionRestoreStatus').textContent=message;
+ $('#retrySessionRestore').hidden=!retry;
 }
+async function restoreSession(){
+ const attempt=++sessionRestoreAttempt,epoch=authEpoch;
+ let saved=null,remember=true;
+ // A temporary login is scoped to this tab and takes priority over another tab's remembered login.
+ for(const [storage,keep] of [[sessionStorage,false],[localStorage,true]])try{
+  const raw=storage.getItem(sessionKey);
+  if(raw){const parsed=JSON.parse(raw);if(typeof parsed?.token==='string'&&parsed.token){saved=parsed;remember=keep;break;}}
+ }catch(e){}
+ if(!saved?.token)return;
+ showSessionRestore('Deine gespeicherte Anmeldung wird geprüft …');
+ try{
+  const data=await edgeRequest('check-access',{},saved.token);
+  if(attempt!==sessionRestoreAttempt||epoch!==authEpoch)return;
+  if(data.role!=='customer')throw new Error('Kein Kundenzugang');
+  activateSession(saved.token,data.email,remember);
+ }catch(error){
+  if(attempt!==sessionRestoreAttempt||epoch!==authEpoch)return;
+  if(error.status===401||error.status===403)lockApp('Deine Anmeldung ist nicht mehr gültig. Möglicherweise wurde das Kundenpasswort geändert. Das aktuelle Passwort findest du im Mitgliederbereich. Bitte melde dich erneut an.');
+  else showSessionRestore('Deine Anmeldung ist noch gespeichert. Die Verbindung zur Zugangsprüfung ist gerade nicht verfügbar. Bitte versuche es erneut.',true);
+ }
+}
+$('#retrySessionRestore').addEventListener('click',restoreSession);
+$('#cancelSessionRestore').addEventListener('click',()=>{sessionRestoreAttempt++;lockApp('');});
 $('#openAdminLogin').addEventListener('click',()=>{$('#loginScreen').hidden=true;$('#adminScreen').hidden=false;$('#adminLoginArea').hidden=false;$('#adminDashboard').hidden=true;$('#adminStatus').textContent='';});
 $('#adminBack').addEventListener('click',()=>{$('#adminScreen').hidden=true;$('#loginScreen').hidden=false;});
 function adminLogout(){adminToken=null;try{sessionStorage.removeItem(adminSessionKey)}catch(e){}$('#adminDashboard').hidden=true;$('#adminLoginArea').hidden=false;$('#adminPassword').value='';$('#adminStatus').textContent='Admin abgemeldet.';}
@@ -994,7 +1020,12 @@ $('#passwordChangeForm').addEventListener('submit',async e=>{
  try{await adminCall('change-customer-password',{newPassword:a});$('#newCustomerPassword').value='';$('#confirmCustomerPassword').value='';$('#adminStatus').textContent='Kundenpasswort geändert. Alle Kundinnen und Kunden müssen sich erneut anmelden.';}catch(e){$('#adminStatus').textContent=e.message;}
 });
 (async()=>{await restoreSession();try{const t=sessionStorage.getItem(adminSessionKey);if(t){const d=await edgeRequest('check-access',{},t);if(d.role==='admin'){adminToken=t;$('#adminLoginArea').hidden=true;$('#adminDashboard').hidden=false;await loadMembers();}}}catch(e){try{sessionStorage.removeItem(adminSessionKey)}catch(_){}}})();
-window.addEventListener('storage',e=>{if(e.key===sessionKey&&e.newValue===null&&rememberSession)lockApp('Du wurdest abgemeldet.');});
+window.addEventListener('storage',e=>{
+ if(e.key!==sessionKey||e.newValue!==null||!rememberSession)return;
+ // Ignore a queued removal event when a current session has already been written.
+ try{if(localStorage.getItem(sessionKey)!==null)return;}catch(error){return;}
+ lockApp('Du wurdest abgemeldet.');
+});
 // Voice input for optional free-text fields. Does not upload audio to LIORA or Supabase.
 (function setupOptionalVoiceFields(){
  const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1097,6 +1128,13 @@ function validateStoryFields(){
 all('input[name="mode"]').forEach(input=>input.addEventListener('change',markStoryRequiredFields));
 markStoryRequiredFields();
 
+// Shared dropdown: native disclosure supports keyboard and touch navigation.
+const accountMenu=document.getElementById('accountMenu');
+for(const id of ['showStory','showAvatars','supportEmailLink','logout']){
+ document.getElementById(id).addEventListener('click',()=>{accountMenu.open=false;});
+}
+document.addEventListener('click',event=>{if(accountMenu.open&&!accountMenu.contains(event.target))accountMenu.open=false;});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&accountMenu.open){accountMenu.open=false;accountMenu.querySelector('summary').focus();}});
 // Bridge keeps the existing customer token private; profile ownership is verified server-side.
 window.lioraProfileBridge={
  getSession:()=>currentSession?{email:currentSession.email,epoch:authEpoch}:null,

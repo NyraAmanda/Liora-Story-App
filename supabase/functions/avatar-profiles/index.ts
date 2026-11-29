@@ -17,7 +17,7 @@ const repository={
   if(profile.id){const {id,...changes}=profile;query=table().update(changes).eq('owner_email',owner).eq('id',id).eq('updated_at',expected).is('deleted_at',null);}
   else query=table().insert({...profile,owner_email:owner});
   const {data,error}=await query.select(columns).maybeSingle();
-  if(error)throw error;if(!data)throw conflict();return data;
+  if(error){if(error.code==='P0001'&&error.message==='STORY_AVATAR_PROFILE_LIMIT')throw new ApiError(409,'Maximal drei Avatarprofile pro Kundenzugang. Entferne zuerst ein vorhandenes Profil.');throw error;}if(!data)throw conflict();return data;
  },
  async remove(owner:string,id:string,expected:string){
   const {data,error}=await table().update({deleted_at:new Date().toISOString()}).eq('owner_email',owner).eq('id',id).eq('updated_at',expected).is('deleted_at',null).select('id').maybeSingle();

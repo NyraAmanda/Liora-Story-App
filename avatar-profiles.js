@@ -4,6 +4,7 @@
  const $=id=>document.getElementById(id),bridge=window.lioraProfileBridge;
  if(!bridge||!$('avatarManager'))return;
  const form=$('avatarProfileForm');
+ const MAX_PROFILES=3;
  const mapping={name:'profileName',description:'profileDescription',personality:'profilePersonality',base_style:'profileBaseStyle',colors:'profileColors',image_style:'profileImageStyle',font:'profileFont'};
  const analysisPrompt='Hilf mir, einen wiederverwendbaren Basisstil für meine Avatar-Storys zu beschreiben. Bitte mich um 3–5 bisherige Story-Slides und warte auf die Bilder. Sind sie bereits hochgeladen, nutze sie direkt. Analysiere wiederkehrende Farben, Schriftwirkung, Text-Hierarchie, Abstände, Bildsprache und Stimmung. Bewahre meinen erkennbaren Stil. Erfinde keine Schriftnamen; kennzeichne Farbwerte als Schätzungen. Übernimm keine Personenidentitäten oder bisherigen Storytexte. Beschreibe keine fest vorgeschriebenen Collagen, Raster, Textmengen, dekorativen Textwirkungen, Outfits oder einzelnen Szenen; diese werden pro Story separat gewählt. Gib die fertige Basis-Stilbeschreibung in genau einer kopierbaren Textbox aus, ohne Überschrift innerhalb der Box. Erstelle keine Bilder.';
  let profiles=[],editing=null,selected=null,preview='',dirty=false,busy=false,imageBusy=false,epoch=0,imageEpoch=0,loadEpoch=0,sessionId='';
@@ -47,20 +48,34 @@
   $('useAvatarProfile').disabled=!profile;$('deleteAvatarProfile').hidden=!profile;
   status('avatarEditorStatus','');renderList();
  }
+ function createBubble(profile,active,onClick){
+  const button=document.createElement('button');button.type='button';button.className='avatar-bubble';
+  button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',profile.name+' auswählen');
+  const circle=document.createElement('span');circle.className='avatar-bubble-image';
+  if(profile.preview){const image=document.createElement('img');image.src=profile.preview;image.alt='';circle.append(image);}
+  else{circle.textContent=profile.name.trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join('').toLocaleUpperCase('de');circle.className+=' avatar-initials';}
+  const name=document.createElement('span');name.className='avatar-bubble-name';name.textContent=profile.name;
+  button.append(circle,name);button.addEventListener('click',onClick);return button;
+ }
  function renderList(){
   const container=$('avatarProfileList');container.replaceChildren();
+  const full=profiles.length>=MAX_PROFILES;
+  $('newAvatar').disabled=full;
+  $('saveAvatarProfile').disabled=full&&!editing;
+  status('avatarProfileCount',profiles.length+' von '+MAX_PROFILES+' Profilen'+(full?' · Entferne ein Profil, um ein neues anzulegen.':''));
   if(!profiles.length){container.textContent='Noch keine Avatarprofile gespeichert.';return;}
   for(const profile of profiles){
-   const button=document.createElement('button');button.type='button';button.className='avatar-card';button.setAttribute('aria-pressed',String(editing?.id===profile.id));
-   if(profile.preview){const img=document.createElement('img');img.src=profile.preview;img.alt='';button.append(img);}
-   const name=document.createElement('strong');name.textContent=profile.name;button.append(name);
-   button.addEventListener('click',()=>{if(!busy&&discard())resetEditor(profile);});container.append(button);
+   container.append(createBubble(profile,editing?.id===profile.id,()=>{if(!busy&&discard())resetEditor(profile);}));
   }
  }
  function renderPicker(){
   const picker=$('selectedAvatarProfile');picker.replaceChildren(new Option('Eigene Einstellungen verwenden',''));
   for(const profile of profiles)picker.add(new Option(profile.name,profile.id));
   picker.value=selected?.id||'';
+  const bubbles=$('avatarBubbles');bubbles.replaceChildren();
+  for(const profile of profiles)bubbles.append(createBubble(profile,selected?.id===profile.id,()=>{if(!busy)selectProfile(profile);}));
+  if(!profiles.length)bubbles.textContent='Lege deinen ersten Avatar unter „Meine Avatare & Basisstile“ an.';
+  $('clearAvatarSelection').setAttribute('aria-pressed',String(!selected));
   const image=$('selectedAvatarPreview');image.hidden=!selected?.preview;
   if(selected?.preview)image.src=selected.preview;else image.removeAttribute('src');
   status('selectedAvatarInfo',selected?'Ausgewählt: '+selected.name+'. Basisstil übernommen. Änderungen im Story-Bereich ändern dein gespeichertes Profil nicht.':'Du kannst ein Profil unter „Meine Avatare & Basisstile“ anlegen.');
@@ -85,12 +100,13 @@
  function selectProfile(profile){
   selected=profile;bridge.apply(profile);renderPicker();status('avatarPickerStatus','Profil übernommen. Avatarbild bitte zusätzlich im Chat hochladen.');
  }
+ $('clearAvatarSelection').addEventListener('click',()=>{if(!busy){selected=null;bridge.invalidate();renderPicker();status('avatarPickerStatus','Eigene Angaben aktiv. Übernommene Werte kannst du im Story-Bereich anpassen.');}});
  $('selectedAvatarProfile').addEventListener('change',()=>{
   if(busy){$('selectedAvatarProfile').value=selected?.id||'';return;}
   const profile=profiles.find(p=>p.id===$('selectedAvatarProfile').value);
   if(profile)selectProfile(profile);else{selected=null;bridge.invalidate();renderPicker();}
  });
- $('newAvatar').addEventListener('click',()=>{if(!busy&&discard())resetEditor();});
+ $('newAvatar').addEventListener('click',()=>{if(!busy&&profiles.length<MAX_PROFILES&&discard())resetEditor();});
  $('reloadAvatars').addEventListener('click',()=>{if(!busy&&discard()){resetEditor();loadProfiles();}});
  for(const event of ['input','change'])form.addEventListener(event,()=>{dirty=true;$('useAvatarProfile').disabled=true;});
  $('removeProfilePreview').addEventListener('click',()=>{if(busy)return;imageEpoch++;imageBusy=false;preview='';$('profilePreviewFile').value='';dirty=true;showPreview();$('useAvatarProfile').disabled=true;});
@@ -116,6 +132,7 @@
  });
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(busy)return;
+  if(!editing&&profiles.length>=MAX_PROFILES){status('avatarEditorStatus','Maximal drei Avatarprofile pro Kundenzugang. Entferne zuerst ein vorhandenes Profil.');return;}
   if(imageBusy){status('avatarEditorStatus','Das Vorschaubild wird noch vorbereitet. Bitte kurz warten.');return;}
   if(!form.reportValidity())return;
   const currentEpoch=epoch,profile=readEditor(),expectedUpdatedAt=editing?.updated_at;
