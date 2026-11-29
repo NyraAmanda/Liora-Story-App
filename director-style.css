@@ -74,3 +74,10 @@ body{background:#f8f6f9;font:15px 'DM Sans',Arial,sans-serif;color:var(--ink)}
  #protectedApp .new-content-start .btn{width:auto}#protectedApp .two{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+#protectedApp details.extra-fields{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+#protectedApp details.extra-fields>summary{cursor:pointer;color:var(--purple);font-size:12px;font-weight:500;line-height:1.5}
+#protectedApp details.extra-fields[open]>summary{margin-bottom:14px}
+#protectedApp details.extra-fields .extra-fields{border:0;padding-top:0;margin-top:10px}
+#protectedApp .extra-fields select.preset{margin-top:10px}
+#protectedApp #avatarDetails textarea{margin-top:12px}
