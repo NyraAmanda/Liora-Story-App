@@ -58,3 +58,6 @@ test('description copy helper requests only visible fixed traits',async()=>{
 test('edit selected avatar opens that profile without saving',async()=>{
  const x=setup();x.setRecords([{id:'one',name:'Nyra',description:'Kupferrote Haare',preview:''}]);await x.login();x.$('selectedAvatarProfile').value='one';await x.$('selectedAvatarProfile').emit('change');await x.$('editSelectedAvatarStyle').emit('click');assert.equal(x.$('profileName').value,'Nyra');assert.equal(x.$('profileDescription').value,'Kupferrote Haare');assert.equal(x.context.location.hash,'#avatars');
 });
+test('reset can reapply selected profile basis without changing the profile record',async()=>{
+ const x=setup();x.setRecords([{id:'one',name:'Nyra',base_style:'Gespeicherter Stil',preview:''}]);await x.login();x.$('selectedAvatarProfile').value='one';await x.$('selectedAvatarProfile').emit('change');const before=x.applyCalls.length;x.context.window.lioraAvatarProfiles.reapplyBasis();assert.equal(x.applyCalls.length,before+1);assert.equal(x.applyCalls.at(-1).base_style,'Gespeicherter Stil');
+});
