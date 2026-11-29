@@ -35,6 +35,7 @@
  function show(index){
   active=Math.max(0,Math.min(index,panels.length-1));panels.forEach((entry,i)=>{entry.panel.hidden=i!==active;entry.button.setAttribute('aria-current',i===active?'step':'false');});output.hidden=active!==4;actions.hidden=active!==4;previous.hidden=active===0;next.hidden=active===4;update();
  }
+ $('startNewContent').addEventListener('click',()=>show(0));
  form.addEventListener('input',update);form.addEventListener('change',()=>queueMicrotask(update));form.addEventListener('reset',()=>queueMicrotask(()=>show(0)));
  document.addEventListener('change',event=>{if(event.target.name==='mode')update();});
  window.addEventListener('liora-story-missing',event=>{const field=event.detail.id?$(event.detail.id):form.querySelector('input[name="'+event.detail.group+'"]');const index=panels.findIndex(entry=>entry.panel.contains(field));if(index>=0)show(index);});
