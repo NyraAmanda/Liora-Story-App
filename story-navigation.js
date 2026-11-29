@@ -19,9 +19,13 @@
   for(const section of def.sections){panel.append(section);if(section.tagName==='DETAILS')section.open=true;}
   form.insertBefore(panel,more);
   const button=document.createElement('button');button.type='button';button.className='story-step-card';button.id='storyStepButton'+index;button.setAttribute('aria-controls',panel.id);button.addEventListener('click',()=>show(index));
-  const title=document.createElement('strong');title.textContent=(index+1)+'. '+def.title;const state=document.createElement('span');button.append(title,state);cards.append(button);panel.setAttribute('aria-labelledby',button.id);return {panel,button,state};
+  const number=document.createElement('span');number.className='step-number';number.textContent=String(index+1);const text=document.createElement('span');text.className='step-copy';const title=document.createElement('strong');title.textContent=def.title;const state=document.createElement('span');state.className='step-state';text.append(title,state);button.append(number,text);cards.append(button);panel.setAttribute('aria-labelledby',button.id);return {panel,button,state};
  });
- more.hidden=true;nav.append(cards,progress,label);workspace.before(nav);workspace.classList.add('guided-story');
+ more.hidden=true;nav.append(cards);
+ const shell=document.createElement('div');shell.className='director-story-shell';workspace.before(shell);shell.append(nav,workspace);workspace.classList.add('guided-story');
+ const progressBox=document.createElement('div');progressBox.className='story-progress-box';const topline=document.createElement('div');topline.className='story-topline';const path=document.createElement('span');path.textContent='DEIN PERSÖNLICHER WEG';const stepCount=document.createElement('span');stepCount.id='storyStepCount';topline.append(path,stepCount);progressBox.append(topline,progress,label);form.prepend(progressBox);
+ panels[4].panel.append(output);
+ const pageState=()=>{shell.hidden=location.hash==='#avatars';};window.addEventListener('hashchange',pageState);pageState();
  const actions=form.querySelector('.actions');const controls=document.createElement('div');controls.className='story-step-controls';
  const previous=document.createElement('button');previous.type='button';previous.className='btn ghost';previous.textContent='← Zurück';previous.addEventListener('click',()=>show(active-1));
  const next=document.createElement('button');next.type='button';next.className='btn secondary';next.textContent='Weiter →';next.addEventListener('click',()=>show(active+1));controls.append(previous,next);form.append(controls);
@@ -33,7 +37,7 @@
   panels.forEach((entry,index)=>{const group=index===4?fields:fields.filter(f=>groupFor(f)===index);const missing=group.filter(f=>!f.done).length;entry.state.textContent=index===4?(missing?'Noch Angaben offen':'Bereit'):(missing?missing+' offen':'✓ Vollständig');entry.button.classList.toggle('is-complete',!missing);});
  }
  function show(index){
-  active=Math.max(0,Math.min(index,panels.length-1));panels.forEach((entry,i)=>{entry.panel.hidden=i!==active;entry.button.setAttribute('aria-current',i===active?'step':'false');});output.hidden=active!==4;actions.hidden=active!==4;previous.hidden=active===0;next.hidden=active===4;update();
+  active=Math.max(0,Math.min(index,panels.length-1));stepCount.textContent=(active+1)+' / '+panels.length;form.querySelector('.new-content-start').hidden=active!==0;panels.forEach((entry,i)=>{entry.panel.hidden=i!==active;entry.button.setAttribute('aria-current',i===active?'step':'false');});output.hidden=active!==4;actions.hidden=active!==4;previous.hidden=active===0;next.hidden=active===4;update();
  }
  $('startNewContent').addEventListener('click',()=>show(0));
  form.addEventListener('input',update);form.addEventListener('change',()=>queueMicrotask(update));form.addEventListener('reset',()=>queueMicrotask(()=>show(0)));
