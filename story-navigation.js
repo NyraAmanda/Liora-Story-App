@@ -29,10 +29,16 @@
  const actions=form.querySelector('.actions');$('promptCreateControls').append(actions);const controls=document.createElement('div');controls.className='story-step-controls';
  const previous=document.createElement('button');previous.type='button';previous.className='btn ghost';previous.textContent='← Zurück';previous.addEventListener('click',()=>show(active-1));
  const next=document.createElement('button');next.type='button';next.className='btn secondary';next.textContent='Weiter →';next.addEventListener('click',()=>show(active+1));controls.append(previous,next);form.append(controls);
+ const createButton=actions.querySelector('button[type="submit"]'),copyButton=$('copy');
+ const buttonStateObserver=new MutationObserver(()=>update());
+ for(const button of [createButton,copyButton])buttonStateObserver.observe(button,{attributes:true,attributeFilter:['disabled']});
  function requirements(){return requiredStoryInputs().map(item=>({...item,done:item.group?!!form.querySelector('input[name="'+item.group+'"]:checked'):!!item.field.value.trim()}));}
  function groupFor(item){if(item.group==='tone'||item.group==='address')return 1;return definitions.findIndex(def=>def.ids.includes(item.field.id));}
  function update(){
   const fields=requirements(),done=fields.filter(f=>f.done).length,percent=Math.round(done/fields.length*100);progress.value=percent;
+  const copyReady=!copyButton.disabled;
+  createButton.classList.toggle('is-next-action',done===fields.length&&!createButton.disabled&&!copyReady);
+  copyButton.classList.toggle('is-next-action',copyReady);
   label.textContent=done+' von '+fields.length+' Pflichtangaben ausgefüllt'+(done===fields.length?' · Bereit für deinen Prompt.':' · Noch '+(fields.length-done)+' offen.');
   panels.forEach((entry,index)=>{const group=index===4?fields:fields.filter(f=>groupFor(f)===index);const missing=group.filter(f=>!f.done).length;entry.state.textContent=index===4?(missing?'Noch Angaben offen':'Bereit'):(missing?missing+' offen':'✓ Vollständig');entry.button.classList.toggle('is-complete',!missing);});
  }

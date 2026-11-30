@@ -93,3 +93,8 @@ body{background:#f8f6f9;font:15px 'DM Sans',Arial,sans-serif;color:var(--ink)}
 #protectedApp #promptPreview #result{min-height:0;max-height:190px;margin:12px 0 0;padding:12px;font-size:11px;overflow:auto}
 #protectedApp .prompt-next-help{margin-top:14px}
 @media(max-width:600px){#protectedApp #promptCreateControls .mode{grid-template-columns:1fr}#protectedApp #promptCreateControls .mode label{padding:8px 10px}}
+
+/* Highlight only the action that is ready to use next. */
+#protectedApp .btn.is-next-action:not(:disabled){border-color:#7251a1;box-shadow:0 0 0 3px #d8eee3,0 0 18px #7251a14d;animation:prompt-action-glow 2s ease-in-out infinite}
+@keyframes prompt-action-glow{0%,100%{box-shadow:0 0 0 2px #d8eee3,0 0 10px #7251a133}50%{box-shadow:0 0 0 4px #d8eee3,0 0 24px #7251a166}}
+@media(prefers-reduced-motion:reduce){#protectedApp .btn.is-next-action:not(:disabled){animation:none;box-shadow:0 0 0 3px #d8eee3,0 0 14px #7251a14d}}
