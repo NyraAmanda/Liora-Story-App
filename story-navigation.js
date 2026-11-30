@@ -26,7 +26,7 @@
  const progressBox=document.createElement('div');progressBox.className='story-progress-box';const topline=document.createElement('div');topline.className='story-topline';const path=document.createElement('span');path.textContent='DEIN PERSÖNLICHER WEG';const stepCount=document.createElement('span');stepCount.id='storyStepCount';topline.append(path,stepCount);progressBox.append(topline,progress,label);form.prepend(progressBox);
  panels[4].panel.append(output);
  const pageState=()=>{shell.hidden=location.hash==='#avatars';};window.addEventListener('hashchange',pageState);pageState();
- const actions=form.querySelector('.actions');const controls=document.createElement('div');controls.className='story-step-controls';
+ const actions=form.querySelector('.actions');$('promptCreateControls').append(actions);const controls=document.createElement('div');controls.className='story-step-controls';
  const previous=document.createElement('button');previous.type='button';previous.className='btn ghost';previous.textContent='← Zurück';previous.addEventListener('click',()=>show(active-1));
  const next=document.createElement('button');next.type='button';next.className='btn secondary';next.textContent='Weiter →';next.addEventListener('click',()=>show(active+1));controls.append(previous,next);form.append(controls);
  function requirements(){return requiredStoryInputs().map(item=>({...item,done:item.group?!!form.querySelector('input[name="'+item.group+'"]:checked'):!!item.field.value.trim()}));}

@@ -81,3 +81,15 @@ body{background:#f8f6f9;font:15px 'DM Sans',Arial,sans-serif;color:var(--ink)}
 #protectedApp details.extra-fields .extra-fields{border:0;padding-top:0;margin-top:10px}
 #protectedApp .extra-fields select.preset{margin-top:10px}
 #protectedApp #avatarDetails textarea{margin-top:12px}
+
+/* Keep the output choice and generation action together; the full prompt is optional. */
+#protectedApp #promptCreateControls legend{font-size:13px;font-weight:600;margin:0 0 10px}
+#protectedApp #promptCreateControls .mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#protectedApp #promptCreateControls .mode label{font-size:12px;margin:0;padding:10px;border-radius:8px;line-height:1.4}
+#protectedApp #promptCreateControls .actions{border:0;padding:0;margin:14px 0 0}
+#protectedApp .prompt-result-tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+#protectedApp #promptPreview{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#protectedApp #promptPreview>summary,#protectedApp .prompt-next-help>summary{cursor:pointer;color:var(--purple);font-size:12px;font-weight:500}
+#protectedApp #promptPreview #result{min-height:0;max-height:190px;margin:12px 0 0;padding:12px;font-size:11px;overflow:auto}
+#protectedApp .prompt-next-help{margin-top:14px}
+@media(max-width:600px){#protectedApp #promptCreateControls .mode{grid-template-columns:1fr}#protectedApp #promptCreateControls .mode label{padding:8px 10px}}
