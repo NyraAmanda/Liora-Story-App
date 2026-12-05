@@ -1,5 +1,5 @@
 /* No API responses, sessions, prompts or customer/admin data are cached. */
-const CACHE_NAME='liora-storyapp-static-v1';
+const CACHE_NAME='liora-storyapp-static-v2';
 const STATIC_FILES=['./offline.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(STATIC_FILES)).then(()=>self.skipWaiting()));
