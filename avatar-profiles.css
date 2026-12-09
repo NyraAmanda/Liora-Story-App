@@ -32,3 +32,6 @@
 .layout.guided-story{grid-template-columns:1fr}.story-step-panel>.section:first-child{border-top:0;margin-top:0;padding-top:0}.story-step-controls{display:flex;justify-content:space-between;gap:12px;margin-top:20px}.story-step-controls .btn:only-child{margin-left:auto}
 .story-news>summary{font:700 1.1rem Georgia,serif;cursor:pointer;padding:2px 0}.story-news:not([open]){padding:18px 22px}
 @media(max-width:600px){.story-step-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.story-step-card{padding:9px 7px}.story-step-navigation{padding:10px}.app{padding-top:16px;padding-bottom:100px}#floatingAvatar{right:8px;bottom:12px}.hero{padding:22px}.hero h1{font-size:1.8rem}.panel{padding:20px}}
+
+/* Cast role badges and primary selector. A guest is always a separate identity. */
+.avatar-cast-role{display:inline-block;border-radius:999px;padding:3px 7px;background:#f3edf9;color:#624582;font-size:.72rem;font-weight:700;line-height:1.1}.avatar-bubble[data-role="primary"] .avatar-cast-role{background:#dff4eb;color:#285b4b}.avatar-bubble[data-role="guest"] .avatar-bubble-image{box-shadow:0 0 0 2px #ddd0f3}.primary-avatar-control{max-width:360px;margin:0 0 12px}.primary-avatar-control[hidden]{display:none!important}

@@ -52,6 +52,7 @@
  // Profile selection changes which fields are required after its input events complete.
  $('avatarBubbles').addEventListener('click',()=>queueMicrotask(update));$('clearAvatarSelection').addEventListener('click',()=>queueMicrotask(update));
  $('selectedAvatarProfile').addEventListener('change',()=>queueMicrotask(update));
+ window.addEventListener('liora-avatar-cast-changed',()=>queueMicrotask(update));
  $('floatingAvatar').addEventListener('click',()=>{$('storyAvatarPicker').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});const selected=$('avatarBubbles').querySelector('[aria-pressed="true"]');(selected||$('clearAvatarSelection')).focus({preventScroll:true});});
  nav.hidden=location.hash==='#avatars';show(0);
 })();
