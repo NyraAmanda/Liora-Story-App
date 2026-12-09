@@ -5,7 +5,7 @@
  const definitions=[
   {title:'Deine Story',ids:['slideCount','goal'],sections:[form.querySelector('.section'),...Array.from(more.children).filter(n=>n.tagName==='DETAILS'&&n.querySelector('#places'))]},
   {title:'Sprache & Zielgruppe',ids:['language','audience'],sections:Array.from(more.children).filter(n=>n.tagName==='DETAILS'&&(n.querySelector('#language')||n.querySelector('#audience')))},
-  {title:'Avatar & Stil',ids:['avatar','colors','style','font'],sections:Array.from(more.children).filter(n=>n.tagName==='DETAILS'&&(n.querySelector('#avatar')||n.querySelector('input[name="expression"]')))},
+  {title:'Avatar & Stil',ids:['avatar','colors','style','font'],sections:[...Array.from(more.children).filter(n=>n.tagName==='DETAILS'&&(n.querySelector('#avatar')||n.querySelector('input[name="expression"]'))),$('photoGenre')?.closest('.section')].filter(Boolean)},
   {title:'Bilder & Sticker',ids:['production','textMode'],sections:Array.from(more.children).filter(n=>n.tagName==='DETAILS'&&(n.querySelector('#interaction')||n.querySelector('#production')))},
   {title:'Dein Prompt',ids:[],sections:[]}
  ];
